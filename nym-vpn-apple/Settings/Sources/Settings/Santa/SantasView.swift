@@ -100,6 +100,11 @@ private extension SantasView {
                 Text("Mixnet tuning")
             }
             .tint(Color.Nym.brandPrimary)
+
+            Toggle(isOn: $appSettings.useTabHome) {
+                Text("Use tab home (experimental)")
+            }
+            .tint(Color.Nym.brandPrimary)
         }.padding()
     }
 

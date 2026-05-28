@@ -64,6 +64,18 @@ struct NymVPNDaemonApp: App {
         networkMonitor: .shared,
         grpcManager: .shared
     )
+    @State private var tabHomeViewModel = TabHomeViewModel(
+        appSettings: .shared,
+        credentialsManager: .shared,
+        connectionManager: .shared,
+        gatewayManager: .shared,
+        snackbarManager: .shared,
+        impactGenerator: .shared,
+        networkMonitor: .shared,
+        grpcManager: .shared
+    )
+    @AppStorage(AppSettingKey.useTabHome.rawValue)
+    private var useTabHome: Bool = false
     @StateObject private var checkForUpdatesViewModel = CheckForUpdatesViewModel(updater: AutoUpdater.shared.updater)
     @State private var isDisplayingAlert = false
     @State private var alertTitle = ""
@@ -81,8 +93,13 @@ struct NymVPNDaemonApp: App {
     var body: some Scene {
         Window(windowId, id: windowId) {
             ZStack {
-                AppFeatureView(viewModel: appFeatureViewModel)
-                    .transition(.slide)
+                if useTabHome {
+                    TabHomeView(viewModel: tabHomeViewModel)
+                        .transition(.slide)
+                } else {
+                    AppFeatureView(viewModel: appFeatureViewModel)
+                        .transition(.slide)
+                }
                 if !splashScreenDidDisplay {
                     LaunchView(splashScreenDidDisplay: $splashScreenDidDisplay)
                         .transition(.opacity)

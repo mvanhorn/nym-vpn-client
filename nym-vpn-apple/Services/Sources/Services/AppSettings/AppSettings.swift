@@ -140,6 +140,9 @@ import ConnectionTypes
     @AppStorage(AppSettingKey.oneClickDisplayMode.rawValue)
     public var oneClickDisplayModeRaw: String = "powerUser"
 
+    @AppStorage(AppSettingKey.useTabHome.rawValue)
+    public var useTabHome: Bool = false
+
     public var accountSummary: AccountSummary? {
         get {
             guard let json = accountSummaryCache,
@@ -255,6 +258,7 @@ public enum AppSettingKey: String {
     case accountSummaryCache
     case accountSummaryLastFetchedAt
     case oneClickDisplayMode
+    case useTabHome
 }
 
 extension Array: @retroactive RawRepresentable where Element: Codable {

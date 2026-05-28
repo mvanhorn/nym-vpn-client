@@ -64,6 +64,19 @@ struct NymVPNApp: App {
         networkMonitor: .shared
     )
 
+    @State private var tabHomeViewModel = TabHomeViewModel(
+        appSettings: .shared,
+        credentialsManager: .shared,
+        connectionManager: .shared,
+        gatewayManager: .shared,
+        snackbarManager: .shared,
+        impactGenerator: .shared,
+        networkMonitor: .shared
+    )
+
+    @AppStorage(AppSettingKey.useTabHome.rawValue)
+    private var useTabHome: Bool = false
+
     @State private var isSecureScreenVisible = false
     @State private var splashScreenDidDisplay = false
 
@@ -74,8 +87,13 @@ struct NymVPNApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                AppFeatureView(viewModel: appFeatureViewModel)
-                    .transition(.slide)
+                if useTabHome {
+                    TabHomeView(viewModel: tabHomeViewModel)
+                        .transition(.slide)
+                } else {
+                    AppFeatureView(viewModel: appFeatureViewModel)
+                        .transition(.slide)
+                }
                 if !splashScreenDidDisplay {
                     LaunchView(splashScreenDidDisplay: $splashScreenDidDisplay)
                         .transition(.opacity)
