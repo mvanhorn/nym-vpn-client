@@ -52,6 +52,10 @@ jobs:
         with:
           node-version: 24
 
+      - name: Install npm dependencies
+        working-directory: nym-vpn-app
+        run: npm install
+
       - name: Install cargo-edit
         uses: baptiste0928/cargo-install@v3
         with:
