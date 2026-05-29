@@ -89,5 +89,11 @@
   },
   "gateway-selection-algorithm": {
     "error": "Failed to set gateway selection algorithm"
+  },
+  "another-vpn": {
+    "title": "Another VPN is active",
+    "description": "Detected another VPN tunnel on this device ({{vpns}}). NymVPN may fail to connect through another tunnel. For a reliable connection, disconnect the other VPN in your system settings first.",
+    "connect-anyway": "Try anyway",
+    "close": "Close"
   }
 }
