@@ -1137,7 +1137,8 @@ impl TunnelMonitor {
             self.enable_ipv6().then_some(conn_data.exit.private_ipv6),
             Some(conn_data.entry.private_ipv4.into()),
             exit_tun_mtu,
-        )?;
+        )
+        .await?;
         let exit_tun_name = exit_tun
             .deref()
             .tun_name()
@@ -1315,7 +1316,8 @@ impl TunnelMonitor {
             self.enable_ipv6().then_some(conn_data.entry.private_ipv6),
             None,
             entry_mtu,
-        )?;
+        )
+        .await?;
         let entry_tun_name = entry_tun
             .deref()
             .tun_name()
@@ -1340,7 +1342,8 @@ impl TunnelMonitor {
             // todo: this needs to be able to set both destinations?
             Some(conn_data.entry.private_ipv4.into()),
             exit_mtu,
-        )?;
+        )
+        .await?;
         let exit_tun_name = exit_tun
             .deref()
             .tun_name()
@@ -1693,6 +1696,7 @@ impl TunnelMonitor {
                 .tun_name()
                 .map_err(Error::GetTunDeviceName)?;
             tun_ipv6::set_ipv6_addr(&tun_name, interface_ipv6)
+                .await
                 .map_err(Error::SetTunDeviceIpv6Addr)?;
         }
 
@@ -1719,7 +1723,7 @@ impl TunnelMonitor {
     }
 
     #[cfg(any(target_os = "linux", target_os = "macos"))]
-    fn create_wireguard_device(
+    async fn create_wireguard_device(
         interface_ipv4: Ipv4Addr,
         interface_ipv6: Option<Ipv6Addr>,
         destination: Option<IpAddr>,
@@ -1751,6 +1755,7 @@ impl TunnelMonitor {
 
         if let Some(interface_ipv6) = interface_ipv6 {
             tun_ipv6::set_ipv6_addr(&tun_name, interface_ipv6)
+                .await
                 .map_err(Error::SetTunDeviceIpv6Addr)?;
         }
 
