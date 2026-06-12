@@ -1,4 +1,9 @@
 import XCTest
-@testable import Settings
+import OnboardingGates
 
-final class SettingsTests: XCTestCase {}
+final class SettingsTests: XCTestCase {
+    func testPurchaseOnlyEntrySkipsAccountRegistration() {
+        XCTAssertFalse(OnboardingLaunchPolicy.shouldRegisterAccountOnLaunch(displayPurchaseView: true))
+        XCTAssertTrue(OnboardingLaunchPolicy.shouldRegisterAccountOnLaunch(displayPurchaseView: false))
+    }
+}
